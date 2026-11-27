@@ -235,3 +235,15 @@
 @media (max-width: 900px) { .brand-panel { min-height: 240px; } }
 .office-grid { align-items: stretch; }
 .office-grid .brand-panel { height: 100%; }
+
+/* Fotos novas: enquadramento */
+.hero { --hero-pos: 50% 20%; --hero-pos-m: 78% 15%; }
+.feat-media img { object-position: 55% 30%; }
+.final-bg { object-position: 50% 30%; }
+/* v5: novas fotos (grupo na fábrica / armazém) */
+.hero { --hero-pos: 50% 0%; --hero-pos-m: 38% 0%; --hero-top: 42vh; }
+.final-bg { object-position: 50% 100%; }
+@media (max-width: 900px){ .final-bg { object-position: 95% 50%; } }
+@media (min-width: 601px){ .hero-bg { top:-12vh; height:calc(100% + 12vh); } }
+.hero { --hero-top: 47vh; }
+@media (max-width:600px){ .hero-inner{ padding-top:64vw!important; } .hero-bg{ object-position:40% 8%; } }

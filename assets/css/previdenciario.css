@@ -215,3 +215,7 @@ body { font-size: 17px; }
 @media (max-width: 900px) { .brand-panel { min-height: 240px; } }
 .team-wrap .brand-panel { order: -1; }
 .team-wrap { align-items: stretch; }
+/* v5: rostos acima do texto */
+@media (min-width: 601px){ .hero-bg { top:-14vh; height:calc(100% + 14vh); object-position:50% 0%; } }
+.hero { --hero-top: 48vh; }
+@media (max-width:600px){ .hero-inner{ padding-top:62vw!important; } .hero-bg{ object-position:50% 10%; } }
