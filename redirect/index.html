@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-area="trabalhista">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redirecionando para o WhatsApp | Lourenço Dias Advocacia Especializada</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c2440">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  body { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: radial-gradient(70% 60% at 50% 30%, #163a66, var(--navy) 70%); color: #fff; overflow: hidden; position: relative; }
+  body::before { content: ""; position: absolute; width: 900px; height: 900px; left: 50%; top: 58%; transform: translate(-50%, -50%); border: 2px solid rgba(228,177,58,.22); border-radius: 50%; pointer-events: none; }
+  .wrap { display: grid; place-items: center; padding: 40px var(--gutter); text-align: center; position: relative; }
+  .box { max-width: 520px; }
+  .count { width: 124px; height: 124px; margin: 0 auto 30px; border-radius: 50%; display: grid; place-items: center; position: relative; font: 700 3.2rem var(--serif); color: #fff; }
+  .count svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .count circle { fill: none; stroke-width: 4; }
+  .count .bg { stroke: rgba(255,255,255,.15); }
+  .count .fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset 1s linear; }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin-bottom: 14px; color: #fff; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .box p { color: rgba(255,255,255,.8); }
+  .small { font-size: .92rem; margin-top: 24px; }
+  .small a { color: var(--gold-2); font-weight: 700; }
+  .done .count { color: var(--gold); }
+  .top { padding: 26px var(--gutter); display: flex; justify-content: center; position: relative; }
+  .top img { height: 54px; width: auto; }
+  .foot { padding: 22px; text-align: center; font-size: .8rem; color: rgba(255,255,255,.5); position: relative; }
+</style>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/tracking.js"></script>
+</head>
+<body>
+<div class="top">
+  <img src="../assets/img/logo-horizontal.png" alt="Lourenço Dias Advocacia Especializada" width="499" height="131">
+</div>
+<main class="wrap">
+  <div class="box" id="box">
+    <div class="count" aria-live="polite">
+      <svg viewBox="0 0 112 112" aria-hidden="true"><circle class="bg" cx="56" cy="56" r="54"/><circle class="fg" id="ring" cx="56" cy="56" r="54"/></svg>
+      <span id="n">3</span>
+    </div>
+    <h1 id="title">Recebemos suas <em>informações.</em></h1>
+    <p id="msg">Você será redirecionado(a) automaticamente para o atendimento no WhatsApp.</p>
+    <p class="small" id="fallback">Se o WhatsApp não abrir, <a id="wa" href="#" target="_top" rel="noopener">clique aqui</a>.</p>
+    <p class="small"><a id="back" href="../" style="color:rgba(255,255,255,.6);font-weight:600">Voltar para a página</a></p>
+  </div>
+</main>
+<p class="foot">Lourenço Dias Advocacia Especializada</p>
+
+<script>
+(function () {
+  var C = window.LD_CONFIG || {};
+  var lead = null;
+  try { lead = JSON.parse(sessionStorage.getItem('ld_lead') || 'null'); } catch (e) {}
+  var area = 'trabalhista';
+  if (lead && lead.area !== area) lead = null; /* lead de outra área não entra na mensagem */
+
+  var back = document.getElementById('back');
+  back.href = '../' + location.search;
+
+  /* Mensagem pré-preenchida com os dados efetivamente enviados */
+  var lines = [];
+  if (area === 'trabalhista') lines.push('Olá! Preenchi o formulário sobre direitos trabalhistas no site da Lourenço Dias Advocacia.');
+  else if (area === 'previdenciario') lines.push('Olá! Preenchi o formulário sobre benefício do INSS no site da Lourenço Dias Advocacia.');
+  else lines.push('Olá! Vim pelo site da Lourenço Dias Advocacia e gostaria de orientação.');
+  if (lead) {
+    if (lead.nome) lines.push('Nome: ' + lead.nome);
+    if (lead.respostas) Object.keys(lead.respostas).forEach(function (k) { lines.push(k + ': ' + lead.respostas[k]); });
+  }
+  var text = lines.join('\n');
+
+  if (window.ldTrack) window.ldTrack('redirect_view', { origem: lead ? 'formulario' : 'acesso_direto' });
+
+  if (!C.whatsappNumber) {
+    /* Número ainda não configurado: não inventa destino */
+    console.warn('[LD] whatsappNumber vazio em config.js — o WhatsApp não será aberto.');
+    document.querySelector('.count').style.display = 'none';
+    document.getElementById('msg').textContent = 'Em breve nossa equipe entrará em contato pelo WhatsApp para entender melhor a sua situação.';
+    document.getElementById('fallback').style.display = 'none';
+    return;
+  }
+
+  var url = 'https://wa.me/' + C.whatsappNumber + '?text=' + encodeURIComponent(text);
+  document.getElementById('wa').href = url;
+
+  var total = Math.max(1, parseInt(C.redirectDelay, 10) || 3), c = total;
+  var el = document.getElementById('n'), ring = document.getElementById('ring');
+  el.textContent = c;
+  requestAnimationFrame(function () { ring.style.strokeDashoffset = 339.3 * (1 - 1 / total); });
+
+  function go() {
+    if (window.ldTrack) window.ldTrack('whatsapp_open', {});
+    try { window.top.location.href = url; } catch (e) { window.location.href = url; }
+  }
+  var t = setInterval(function () {
+    c--;
+    ring.style.strokeDashoffset = 339.3 * (1 - (total - c + 1) / total);
+    if (c <= 0) {
+      clearInterval(t); el.textContent = '✓'; document.getElementById('box').classList.add('done');
+      ring.style.strokeDashoffset = 0; go(); return;
+    }
+    el.textContent = c;
+  }, 1000);
+})();
+</script>
+</body>
+</html>
