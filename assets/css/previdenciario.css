@@ -182,3 +182,36 @@ body { font-size: 17px; }
 .hero-figure { margin: clamp(36px, 5vw, 56px) auto 0; width: min(880px, 100%); position: relative; }
 .hero-figure img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 .hero { padding-bottom: clamp(60px, 8vw, 100px); background: radial-gradient(70% 60% at 50% 0%, var(--navy-3), var(--navy) 70%); }
+
+/* HERO v4: foto de fundo em tela cheia; rostos na parte de cima, texto centralizado embaixo (nunca sobre os rostos) */
+.hero { padding-bottom: 0 !important; background: var(--navy) !important; }
+.hero::before { display: block !important; content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(12,36,64,.10) 0%, rgba(12,36,64,.25) 30%, rgba(12,36,64,.82) 52%, rgba(12,36,64,.97) 70%, var(--navy) 100%) !important; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, 50% 18%); z-index: 0; }
+.hero-figure { display: none; }
+.hero-inner { min-height: max(100svh, 760px) !important; justify-content: flex-end !important; padding-top: var(--hero-top, 44vh) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+.hero h1, .hero .sub { text-shadow: 0 2px 18px rgba(8,22,40,.55); }
+@media (max-width: 600px) {
+  .hero::before { background: linear-gradient(180deg, rgba(12,36,64,.05) 0%, rgba(12,36,64,.2) 28%, rgba(12,36,64,.9) 46%, var(--navy) 60%) !important; }
+  .hero-bg { height: 62%; object-position: var(--hero-pos-m, 50% 20%); }
+  .hero-inner { min-height: 0 !important; padding-top: 50vw !important; }
+}
+.hero { --hero-pos: 50% 30%; --hero-pos-m: 55% 30%; --hero-top: 46vh; }
+
+.hero { --hero-top: 38vh; }
+@media (min-width: 961px) { .hero h1 { font-size: clamp(2.3rem, 4.2vw, 3.5rem); } }
+/* Auxílio-acidente: foto acompanha a altura do texto ao lado */
+.aa-grid { align-items: stretch; }
+.aa-media { display: flex; }
+.aa-media img { height: 100%; min-height: 380px; aspect-ratio: auto; object-fit: cover; }
+@media (max-width: 900px) { .aa-media img { min-height: 0; aspect-ratio: 4 / 3; } }
+
+/* Escritório: logo à esquerda, advogados citados no texto */
+.brand-panel { background: radial-gradient(120% 90% at 30% 10%, var(--navy-3), var(--navy) 70%); border-radius: 18px; display: grid; place-items: center; padding: clamp(40px, 6vw, 72px); min-height: 340px; position: relative; box-shadow: var(--shadow-soft); }
+.brand-panel::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(228,177,58,.35); border-radius: 12px; pointer-events: none; }
+.brand-panel img { width: min(260px, 70%); height: auto; }
+.lawyers-line { margin: 18px 0 0; color: var(--text); font-size: 1rem; max-width: 58ch; }
+.lawyers-line strong { color: var(--navy); }
+@media (max-width: 900px) { .brand-panel { min-height: 240px; } }
+.team-wrap .brand-panel { order: -1; }
+.team-wrap { align-items: stretch; }
