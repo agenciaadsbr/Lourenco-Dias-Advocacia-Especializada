@@ -184,3 +184,9 @@ p { margin: 0 0 1em; }
 .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } .reveal { opacity: 1; transform: none; } }
+/* Botões no celular: nunca passam da largura da tela */
+@media (max-width: 600px) {
+  .btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 12px 22px; }
+  .btn-block-sm { width: 100%; }
+}
+@media (max-width: 600px) { .btn { padding: 12px 16px; font-size: .95rem; gap: 8px; } }
