@@ -247,3 +247,4 @@
 @media (min-width: 601px){ .hero-bg { top:-12vh; height:calc(100% + 12vh); } }
 .hero { --hero-top: 47vh; }
 @media (max-width:600px){ .hero-inner{ padding-top:64vw!important; } .hero-bg{ object-position:40% 8%; } }
+.hero2-trab { --h2-pos: 55% 20%; }

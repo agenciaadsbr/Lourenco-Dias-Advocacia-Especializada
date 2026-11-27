@@ -175,7 +175,7 @@
   /* 4. Barra de CTA fixa no mobile: some no topo e perto do formulário final */
   var bar = document.querySelector('.mobile-cta');
   if (bar && formSec && 'IntersectionObserver' in window) {
-    var hero = document.querySelector('.hero');
+    var hero = document.querySelector('.hero, .hero2');
     var st = { hero: true, form: false };
     function upd() { bar.classList.toggle('show', !st.hero && !st.form); }
     new IntersectionObserver(function (en) { st.form = en[0].isIntersecting; upd(); }).observe(formSec);
