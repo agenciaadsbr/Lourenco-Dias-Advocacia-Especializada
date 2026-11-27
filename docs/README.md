@@ -1,5 +1,10 @@
 # LPs Lourenço Dias Advocacia Especializada
 
+> Hospedagem atual: Vercel (projeto `lourenco-dias-advocacia`, time ADS BR), deploy automático a cada push na `main`
+> do repositório `agenciaadsbr/Lourenco-Dias-Advocacia-Especializada`. Painel de leads em `/dashboard/`
+> (usuário `Admin`, senha `12345` → `admin@lourenco-dias.adsbr.internal` no Supabase "ADS BR CLIENTES",
+> acesso aos sites `lourenco-dias-trabalhista` e `lourenco-dias-previdenciario` via `lp_acessos`).
+
 Páginas estáticas (HTML + CSS + JS puro, sem build), prontas para subir no site do escritório na Hostinger.
 
 ## Estrutura
