@@ -222,3 +222,12 @@ body { font-size: 17px; }
 /* BPC: fotos com a mesma altura nos dois cards */
 .bpc .img { aspect-ratio: 3 / 2; height: auto; overflow: hidden; }
 .bpc .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* v6: hero mais compacta e fundo mais escuro */
+@media (min-width: 601px){
+  .hero-inner { min-height: 0 !important; padding-top: 290px !important; padding-bottom: 56px !important; }
+  .hero-bg { top: -120px !important; height: calc(100% + 120px) !important; object-position: 50% 0% !important; }
+  .hero h1 { font-size: clamp(2.1rem, 3.4vw, 2.9rem) !important; max-width: 24ch; }
+  .hero .sub { margin-top: 16px; }
+}
+.hero::before { background: linear-gradient(180deg, rgba(12,36,64,.45) 0%, rgba(12,36,64,.55) 35%, rgba(12,36,64,.88) 55%, rgba(12,36,64,.97) 75%, var(--navy) 100%) !important; }
+@media (max-width:600px){ .hero-inner{ padding-top:70vw!important; } }
