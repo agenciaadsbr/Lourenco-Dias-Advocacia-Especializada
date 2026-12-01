@@ -19,8 +19,8 @@ Nenhuma imagem é gerada por IA. Personagens diferentes em cada seção.
 ## Fotos da equipe (enviadas pelo cliente)
 | Arquivo | Uso |
 |---|---|
-| equipe-socios.webp | Foto de fundo do topo (as duas páginas) |
+| equipe-socios.webp | Foto do topo (as duas páginas) |
 | equipe-grupo.webp | Seção "O escritório" (as duas páginas) |
-| equipe-atendimento.webp | "Como funciona o atendimento" (trabalhista) |
-| equipe-analise.webp | "Como funciona o atendimento" (previdenciário) |
-| equipe-computador.webp, equipe-socio-mesa.webp | Reserva, ainda não usadas |
+| equipe-socio-mesa, equipe-atendimento, equipe-analise, equipe-computador | Galeria de 4 fotos abaixo do escritório (as duas páginas) |
+
+Ao mudar CSS/JS, atualizar o `?v=` nos links das páginas.

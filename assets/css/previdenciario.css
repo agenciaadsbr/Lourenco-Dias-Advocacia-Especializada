@@ -234,3 +234,5 @@ body { font-size: 17px; }
 @media (max-width: 600px) { .ident-cta { padding: 22px 18px; } .ident-cta .btn { width: 100%; } }
 .hero2-prev { --h2-pos: 50% 18%; }
 .flow .att-photo img { object-position: 50% 8%; }
+.team-wrap { align-items: center !important; }
+.team-wrap .team-photo { min-height: 0; aspect-ratio: 3 / 2; }
