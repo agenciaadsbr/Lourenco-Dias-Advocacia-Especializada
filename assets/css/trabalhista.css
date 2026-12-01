@@ -261,3 +261,9 @@
 .office-grid .team-photo { min-height: 0; aspect-ratio: 3 / 2; height: auto; }
 .office-grid { grid-template-columns: 1.15fr 1fr; }
 @media (max-width: 900px) { .office-grid { grid-template-columns: 1fr; } }
+/* Escritório sem foto principal: texto à esquerda, valores à direita */
+.office-grid { display: block !important; }
+.office-grid > .reveal { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 90px); align-items: center; }
+.office-grid > .reveal > * { grid-column: 1; }
+.office-grid > .reveal > .values { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+@media (max-width: 900px) { .office-grid > .reveal { display: block; } .office-grid > .reveal > .values { margin-top: 26px; } }

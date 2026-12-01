@@ -236,3 +236,12 @@ body { font-size: 17px; }
 .flow .att-photo img { object-position: 50% 8%; }
 .team-wrap { align-items: center !important; }
 .team-wrap .team-photo { min-height: 0; aspect-ratio: 3 / 2; }
+/* Escritório sem foto principal: título à esquerda, texto à direita */
+.team-wrap { display: block !important; }
+.team-wrap > .reveal { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: clamp(40px, 6vw, 90px); align-items: start; }
+.team-wrap > .reveal > * { grid-column: 2; }
+.team-wrap > .reveal > .kicker { grid-column: 1; grid-row: 1; }
+.team-wrap > .reveal > .hl { grid-column: 1; grid-row: 2 / span 4; margin-top: 0; }
+.team-wrap > .reveal > .sub { grid-row: 1 / span 2; margin-top: 0; }
+@media (max-width: 900px) { .team-wrap > .reveal { display: block; } }
+@media (max-width: 900px) { .team-wrap > .reveal > .sub { margin-top: 18px; } }
