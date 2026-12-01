@@ -227,3 +227,17 @@ p { margin: 0 0 1em; }
 .hero2-media { width: 60%; }
 .hero2-media::after { background: linear-gradient(90deg, var(--navy) 0%, rgba(12,36,64,.85) 18%, rgba(12,36,64,.5) 50%, rgba(12,36,64,.4) 100%), linear-gradient(0deg, var(--navy) 0%, rgba(12,36,64,0) 30%); }
 @media (max-width: 900px) { .hero2-media { width: 100%; } .hero2-media::after { background: linear-gradient(0deg, var(--navy) 0%, rgba(12,36,64,.4) 45%, rgba(12,36,64,.2) 100%); } }
+
+/* ===== Fotos da equipe ===== */
+.hero2 .hero2-media img { object-position: var(--h2-pos, 50% 18%); }
+.team-photo { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-soft); min-height: 340px; position: relative; }
+.team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.att-photo { margin: 30px 0 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-soft); aspect-ratio: 4 / 3; }
+.att-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+.att-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 5vw, 80px); align-items: center; }
+.att-right .steps { grid-template-columns: 1fr !important; margin-top: 0; }
+.att-right .cta-row { margin-top: 26px; }
+@media (max-width: 900px) {
+  .att-grid { grid-template-columns: 1fr; }
+  .team-photo { min-height: 0; aspect-ratio: 3 / 2; }
+}

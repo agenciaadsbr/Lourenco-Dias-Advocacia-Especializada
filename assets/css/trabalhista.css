@@ -247,4 +247,15 @@
 @media (min-width: 601px){ .hero-bg { top:-12vh; height:calc(100% + 12vh); } }
 .hero { --hero-top: 47vh; }
 @media (max-width:600px){ .hero-inner{ padding-top:64vw!important; } .hero-bg{ object-position:40% 8%; } }
-.hero2-trab { --h2-pos: 55% 20%; }
+.hero2-trab { --h2-pos: 50% 18%; }
+/* Atendimento com foto: passos na vertical */
+.att-right .steps { gap: 18px; }
+.att-right .steps::before { top: 20px; bottom: 40px; left: 33px; right: auto; border-top: 0; border-left: 2px dashed rgba(185,138,28,.55); }
+.att-right .step { text-align: left; display: grid; grid-template-columns: 68px 1fr; gap: 4px 20px; padding: 0; align-items: start; }
+.att-right .step b { grid-row: span 2; margin: 0; }
+.att-right .step h3 { margin: 10px 0 0; }
+.att-right .step p { margin: 0; max-width: none; }
+.att-right .cta-row { justify-content: flex-start; padding-left: 88px; }
+@media (max-width: 600px) { .att-right .cta-row { padding-left: 0; } }
+.office-grid { align-items: center !important; }
+.office-grid .team-photo { min-height: 0; aspect-ratio: 3 / 2; height: auto; }

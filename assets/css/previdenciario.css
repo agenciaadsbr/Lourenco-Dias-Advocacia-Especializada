@@ -232,4 +232,5 @@ body { font-size: 17px; }
 .hero::before { background: linear-gradient(180deg, rgba(12,36,64,.45) 0%, rgba(12,36,64,.55) 35%, rgba(12,36,64,.88) 55%, rgba(12,36,64,.97) 75%, var(--navy) 100%) !important; }
 @media (max-width:600px){ .hero-inner{ padding-top:70vw!important; } }
 @media (max-width: 600px) { .ident-cta { padding: 22px 18px; } .ident-cta .btn { width: 100%; } }
-.hero2-prev { --h2-pos: 50% 20%; }
+.hero2-prev { --h2-pos: 50% 18%; }
+.flow .att-photo img { object-position: 50% 8%; }

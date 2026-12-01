@@ -15,3 +15,12 @@ Fotos do Freepik (licença free, conta ADS BR) em alta resolução (1200–2000 
 | prev-acidente.webp | 27999040 | Auxílio-acidente |
 
 Nenhuma imagem é gerada por IA. Personagens diferentes em cada seção.
+
+## Fotos da equipe (enviadas pelo cliente)
+| Arquivo | Uso |
+|---|---|
+| equipe-socios.webp | Foto de fundo do topo (as duas páginas) |
+| equipe-grupo.webp | Seção "O escritório" (as duas páginas) |
+| equipe-atendimento.webp | "Como funciona o atendimento" (trabalhista) |
+| equipe-analise.webp | "Como funciona o atendimento" (previdenciário) |
+| equipe-computador.webp, equipe-socio-mesa.webp | Reserva, ainda não usadas |
