@@ -8,7 +8,7 @@
 window.LD_CONFIG = {
   // WhatsApp Business dedicado à captação. Formato: 55 + DDD + número, só dígitos.
   // Ex.: '5535999999999'. Enquanto vazio, o /redirect não abre o WhatsApp.
-  whatsappNumber: '',
+  whatsappNumber: '5535999477445',
 
   // Registro de visitas e leads — Supabase "ADS BR CLIENTES" (tabelas lp_visits / lp_leads,
   // multi-tenant pela coluna `site`). A chave abaixo é a anon (pública); a leitura exige login (RLS).
