@@ -50,5 +50,27 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "previdenciario.lourencodias.com.br"
+        }
+      ],
+      "destination": "/previdenciario/"
+    },
+    {
+      "source": "/redirect/",
+      "has": [
+        {
+          "type": "host",
+          "value": "previdenciario.lourencodias.com.br"
+        }
+      ],
+      "destination": "/previdenciario/redirect/"
+    }
   ]
 }
